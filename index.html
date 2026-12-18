@@ -1,0 +1,1222 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Звёздочка для Принцессы Дианы — Герои и сценарий</title>
+<style>
+  :root {
+    --bg: #fbf7f0;
+    --card: #ffffff;
+    --ink: #2c1e18;
+    --muted: #6e5a4f;
+    --gold: #c6963e;
+    --gold-soft: #f5ead4;
+    --burgundy: #6f1d28;
+    --burgundy-soft: #f7e9eb;
+    --border: #eadfce;
+    --shadow: 0 10px 28px rgba(72, 42, 24, 0.08);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: radial-gradient(circle at top center, #fffaf0 0%, var(--bg) 55%, #f4ece0 100%);
+    color: var(--ink);
+    line-height: 1.5;
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 28px 18px 64px; }
+  header.hero-banner {
+    background: linear-gradient(135deg, #5d1722 0%, #822432 55%, #a8772c 100%);
+    color: #fff9ef;
+    border-radius: 22px;
+    padding: 34px 28px;
+    box-shadow: var(--shadow);
+    margin-bottom: 28px;
+  }
+  .eyebrow {
+    display: inline-block;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    background: rgba(255,255,255,0.16);
+    padding: 5px 12px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+  }
+  header h1 {
+    margin: 0 0 10px;
+    font-size: clamp(26px, 4vw, 38px);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  header p.sub {
+    margin: 0 0 22px;
+    max-width: 780px;
+    color: rgba(255,249,239,0.9);
+    font-size: 16px;
+  }
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+  }
+  .stat {
+    background: rgba(255,255,255,0.13);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 14px;
+    padding: 12px 14px;
+  }
+  .stat b { display: block; font-size: 20px; color: #ffe7b3; }
+  .stat span { font-size: 13px; opacity: 0.9; }
+  .section-title {
+    margin: 36px 0 8px;
+    font-size: 26px;
+    color: var(--burgundy);
+  }
+  .section-sub {
+    margin: 0 0 20px;
+    color: var(--muted);
+    font-size: 15px;
+  }
+  .heroes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+    gap: 20px;
+  }
+  .hero-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+  }
+  .hero-img-wrap {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    background: #1d1512;
+    cursor: pointer;
+    overflow: hidden;
+  }
+  .hero-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 20%;
+    transition: transform .25s ease;
+    display: block;
+  }
+  .hero-img-wrap:hover img { transform: scale(1.03); }
+  .zoom-hint {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    background: rgba(28,18,14,0.68);
+    color: #fff;
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+  .hero-body { padding: 16px 18px 18px; flex: 1; display: flex; flex-direction: column; }
+  .hero-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+  }
+  .hero-head h3 { margin: 0; font-size: 20px; color: var(--ink); }
+  .role-badge {
+    font-size: 12px;
+    background: var(--gold-soft);
+    color: #7d5612;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-weight: 600;
+  }
+  .hero-desc { margin: 0 0 10px; font-size: 14px; color: #3c2b23; }
+  .hero-note {
+    margin: auto 0 0;
+    font-size: 12.5px;
+    color: var(--muted);
+    padding-top: 10px;
+    border-top: 1px dashed var(--border);
+  }
+  .scene-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 18px 0 24px;
+    position: sticky;
+    top: 10px;
+    z-index: 20;
+    background: rgba(251, 247, 240, 0.92);
+    backdrop-filter: blur(8px);
+    padding: 10px 12px;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+  }
+  .scene-nav a {
+    text-decoration: none;
+    color: var(--burgundy);
+    background: #fff;
+    border: 1px solid var(--border);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 13.5px;
+    font-weight: 600;
+  }
+  .scene-nav a span { color: var(--muted); font-weight: 400; }
+  .scene-nav a:hover { background: var(--burgundy); color: #fff; }
+  .scene-nav a:hover span { color: #ffe7b3; }
+  .scene-block { margin-bottom: 34px; }
+  .scene-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+    border-bottom: 2px solid var(--gold-soft);
+    padding-bottom: 8px;
+  }
+  .scene-head h2 { margin: 0; font-size: 21px; color: var(--burgundy); }
+  .scene-meta { font-size: 13.5px; color: var(--muted); font-weight: 600; }
+  .clips-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 14px;
+  }
+  .clip-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px 16px;
+    box-shadow: 0 4px 14px rgba(72,42,24,0.05);
+  }
+  .clip-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .clip-left { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .clip-id {
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--burgundy);
+  }
+  .tag {
+    font-size: 11.5px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-weight: 600;
+  }
+  .tag-speech { background: var(--burgundy-soft); color: var(--burgundy); }
+  .tag-magic { background: var(--gold-soft); color: #7d5612; }
+  .clip-loc { font-size: 12px; color: var(--muted); }
+  .clip-avas { display: flex; gap: 4px; flex-shrink: 0; }
+  .mini-ava {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #f0d7a3;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+  }
+  .replika {
+    background: #fdf8ee;
+    border-left: 3px solid var(--gold);
+    padding: 8px 11px;
+    border-radius: 0 10px 10px 0;
+    font-size: 14px;
+    margin-bottom: 9px;
+    color: #2c1e18;
+  }
+  .speaker { font-weight: 700; color: var(--burgundy); }
+  .clip-vis { margin: 0; font-size: 13.5px; color: var(--muted); }
+  .modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(18, 10, 8, 0.88);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .modal.open { display: flex; }
+  .modal img {
+    max-width: 94vw;
+    max-height: 82vh;
+    border-radius: 14px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+  }
+  .modal-cap { color: #fff4df; font-size: 16px; font-weight: 600; }
+  footer {
+    margin-top: 40px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero-banner">
+    <span class="eyebrow">Предпросмотр проекта · Герои и раскадровка</span>
+    <h1>«Звёздочка для Принцессы Дианы»</h1>
+    <p class="sub">Тёплая европейская 3D-сказка с мягким золотистым свечением, искрящимся снегом и узнаваемыми лицами всей семьи. Горизонтальный формат 16:9 для телевизора и планшета.</p>
+    <div class="stats">
+      <div class="stat"><b>16:9</b><span>Телевизор / планшет</span></div>
+      <div class="stat"><b>5-7 мин</b><span>Хронометраж</span></div>
+      <div class="stat"><b>7 героев</b><span>6 членов семьи + Санта</span></div>
+      <div class="stat"><b>57 клипов</b><span>47 с речью · 10 без слов</span></div>
+    </div>
+  </header>
+
+  <h2 class="section-title">1. Паспорта героев</h2>
+  <p class="section-sub">Единый сказочный стиль для всей семьи. Нажмите на любой портрет, чтобы рассмотреть крупнее.</p>
+  <div class="heroes-grid">
+    
+    <article class="hero-card">
+      <div class="hero-img-wrap" onclick="openModal('img/diana.jpg', 'Диана — Принцесса, 3 года')">
+        <img src="img/diana.jpg" alt="Диана" loading="lazy">
+        <span class="zoom-hint">Увеличить</span>
+      </div>
+      <div class="hero-body">
+        <div class="hero-head">
+          <h3>Диана</h3>
+          <span class="role-badge">Принцесса, 3 года</span>
+        </div>
+        <p class="hero-desc">Очень хрупкая, изящная, с большими, как у оленёнка, выразительными глазами. Движется плавно и аккуратно, голосок тонкий и звонкий. Напоминает маленькую фею или фарфоровую куколку.</p>
+        <p class="hero-note">2 образа: тёплое королевское платьице (сц. 1-3, 6) и кружевная пижама (сц. 4-5)</p>
+      </div>
+    </article>
+    
+    <article class="hero-card">
+      <div class="hero-img-wrap" onclick="openModal('img/mama.jpg', 'Мама — Королева')">
+        <img src="img/mama.jpg" alt="Мама" loading="lazy">
+        <span class="zoom-hint">Увеличить</span>
+      </div>
+      <div class="hero-body">
+        <div class="hero-head">
+          <h3>Мама</h3>
+          <span class="role-badge">Королева</span>
+        </div>
+        <p class="hero-desc">Строгая, элегантная, с безупречной осанкой. Следит за порядком и здоровьем дочери, но её строгость мгновенно тает от одного нежного взгляда Дианы. Очень любящая.</p>
+        <p class="hero-note">2 образа: королевское платье (сц. 1-2, 4, 6) и домашний халат (сц. 5)</p>
+      </div>
+    </article>
+    
+    <article class="hero-card">
+      <div class="hero-img-wrap" onclick="openModal('img/papa.jpg', 'Папа — Король')">
+        <img src="img/papa.jpg" alt="Папа" loading="lazy">
+        <span class="zoom-hint">Увеличить</span>
+      </div>
+      <div class="hero-body">
+        <div class="hero-head">
+          <h3>Папа</h3>
+          <span class="role-badge">Король</span>
+        </div>
+        <p class="hero-desc">Добрый, внимательный, всегда бережно и трепетно относится к Диане.</p>
+        <p class="hero-note">Сцены 2 и 6</p>
+      </div>
+    </article>
+    
+    <article class="hero-card">
+      <div class="hero-img-wrap" onclick="openModal('img/tigran.jpg', 'Тигран — Старший брат-принц, 23 года')">
+        <img src="img/tigran.jpg" alt="Тигран" loading="lazy">
+        <span class="zoom-hint">Увеличить</span>
+      </div>
+      <div class="hero-body">
+        <div class="hero-head">
+          <h3>Тигран</h3>
+          <span class="role-badge">Старший брат-принц, 23 года</span>
+        </div>
+        <p class="hero-desc">Смелый, заботливый, главный защитник и помощник своей хрупкой сестрёнки.</p>
+        <p class="hero-note">Сцены 2, 5 и 6</p>
+      </div>
+    </article>
+    
+    <article class="hero-card">
+      <div class="hero-img-wrap" onclick="openModal('img/babushka.jpg', 'Бабушка — Королева-бабушка')">
+        <img src="img/babushka.jpg" alt="Бабушка" loading="lazy">
+        <span class="zoom-hint">Увеличить</span>
+      </div>
+      <div class="hero-body">
+        <div class="hero-head">
+          <h3>Бабушка</h3>
+          <span class="role-badge">Королева-бабушка</span>
+        </div>
+        <p class="hero-desc">Тёплая, уютная, с добрыми морщинками у глаз. От неё всегда пахнет ванилью и корицей.</p>
+        <p class="hero-note">Сцены 3 и 6</p>
+      </div>
+    </article>
+    
+    <article class="hero-card">
+      <div class="hero-img-wrap" onclick="openModal('img/nyanya-anya.jpg', 'Няня Аня — Королевская няня')">
+        <img src="img/nyanya-anya.jpg" alt="Няня Аня" loading="lazy">
+        <span class="zoom-hint">Увеличить</span>
+      </div>
+      <div class="hero-body">
+        <div class="hero-head">
+          <h3>Няня Аня</h3>
+          <span class="role-badge">Королевская няня</span>
+        </div>
+        <p class="hero-desc">Мягкая, заботливая, относится к Диане как к самому драгоценному цветку. Всегда носит с собой мягкие платочки и знает все её привычки.</p>
+        <p class="hero-note">Сцены 1, 3, 4 и 6</p>
+      </div>
+    </article>
+    
+    <article class="hero-card">
+      <div class="hero-img-wrap" onclick="openModal('img/santa.jpg', 'Санта Клаус — Новогодний волшебник')">
+        <img src="img/santa.jpg" alt="Санта Клаус" loading="lazy">
+        <span class="zoom-hint">Увеличить</span>
+      </div>
+      <div class="hero-body">
+        <div class="hero-head">
+          <h3>Санта Клаус</h3>
+          <span class="role-badge">Новогодний волшебник</span>
+        </div>
+        <p class="hero-desc">Волшебный, добродушный, с тёплым сияющим взглядом и настоящим волшебным мешком.</p>
+        <p class="hero-note">Сцена 5 (ночное волшебство)</p>
+      </div>
+    </article>
+    
+  </div>
+
+  <h2 class="section-title">2. Визуальная раскладка сценария (57 клипов)</h2>
+  <p class="section-sub">Сценарий сохранён дословно. Для каждой сцены показаны герои в кадре, реплики и действие. Из-за большого числа живых диалогов (47 клипов с речью против 16 в корпоративном ролике) длинные фразы аккуратно разделены, чтобы речь звучала плавно и совпадала с мимикой.</p>
+
+  <nav class="scene-nav">
+    <a href="#scene-1">Сцена 1 <span>(11)</span></a><a href="#scene-2">Сцена 2 <span>(9)</span></a><a href="#scene-3">Сцена 3 <span>(8)</span></a><a href="#scene-4">Сцена 4 <span>(6)</span></a><a href="#scene-5">Сцена 5 <span>(16)</span></a><a href="#scene-6">Сцена 6 <span>(7)</span></a>
+  </nav>
+
+  
+    <section class="scene-block" id="scene-1">
+      <div class="scene-head">
+        <h2>Сцена 1. Спальня Дианы. Утро</h2>
+        <span class="scene-meta">11 клипов · 10 с речью</span>
+      </div>
+      <div class="clips-grid">
+        
+        <div class="clip-card">
+          <div class="clip-top">
+            <div class="clip-left">
+              <span class="clip-id">Клип 1.1</span>
+              <span class="tag tag-magic">Без слов / магия</span>
+              <span class="clip-loc">Заснеженный замок -&gt; Спальня Дианы (утро)</span>
+            </div>
+            <div class="clip-avas"><img class="mini-ava" src="img/diana-ava.jpg" alt="Диана" title="Диана"><img class="mini-ava" src="img/nyanya-anya-ava.jpg" alt="Няня Аня" title="Няня Аня"></div>
+          </div>
+          
+          <p class="clip-vis">Снаружи величественный заснеженный европейский замок в мягком утреннем золотом свете, искрящийся снег. Плавный переход внутрь тёплой спальни: потрескивает камин, Няня Аня бережно, почти невесомо застёгивает пуговки на тёплом бархатном платьице Дианы. Диана сидит прямо, словно маленькая лебёдушка.</p>
+        </div>
+        
+        <div class="clip-card">
+          <div class="clip-top">
+            <div class="clip-left">
+              <span class="clip-id">Клип 1.2</span>
+              <span class="tag tag-speech">Речь</span>
+              <span class="clip-loc">Спальня Дианы (утро)</span>
+            </div>
+            <div class="clip-avas"><img class="mini-ava" src="img/nyanya-anya-ava.jpg" alt="Няня Аня" title="Няня Аня"><img class="mini-ava" src="img/diana-ava.jpg" alt="Диана" title="Диана"></div>
+          </div>
+          <div class="replika"><span class="speaker">Няня Аня:</span> «Вот так, наша принцессочка. Тепло-тепло, чтобы горлышко не мёрзло.»</div>
+          <p class="clip-vis">Няня Аня нежно поправляет тонкий кружевной воротничок на бархатном платьице Дианы, улыбается с материнской теплотой.</p>
+        </div>
+        
+        <div class="clip-card">
+          <div class="clip-top">
+            <div class="clip-left">
+              <span class="clip-id">Клип 1.3</span>
+              <span class="tag tag-speech">Речь</span>
+              <span class="clip-loc">Спальня Дианы (утро)</span>
+            </div>
+            <div class="clip-avas"><img class="mini-ava" src="img/diana-ava.jpg" alt="Диана" title="Диана"><img class="mini-ava" src="img/nyanya-anya-ava.jpg" alt="Няня Аня" title="Няня Аня"></div>
+          </div>
+          <div class="replika"><span class="speaker">Диана:</span> «Няня Аня, я уже большая. Я сама могу пуговку.»</div>
+          <p class="clip-vis">Диана тихо, но с достоинством слегка поднимает подбородок, огромные выразительные глаза-оленёнка смотрят на няню, изящные пальчики тянутся к пуговке.</p>
+        </div>
+        
+        <div class="clip-card">
+          <div class="clip-top">
+            <div class="clip-left">
+              <span class="clip-id">Клип 1.4</span>
+              <span class="tag tag-speech">Речь</span>
+              <span class="clip-loc">Спальня Дианы (утро)</span>
+            </div>
+            <div class="clip-avas"><img class="mini-ava" src="img/nyanya-anya-ava.jpg" alt="Няня Аня" title="Няня Аня"><img class="mini-ava" src="img/diana-ava.jpg" alt="Диана" title="Диана"></div>
+          </div>
+          <div class="replika"><span class="speaker">Няня Аня:</span> «Конечно, большая. Самая взрослая принцесса в замке.»</div>
+          <p class="clip-vis">Няня Аня нежно улыбается и бережно целует Диану в гладкий лобик.</p>
+        </div>
+        
+        <div class="clip-card">
+          <div class="clip-top">
+            <div class="clip-left">
+              <span class="clip-id">Клип 1.5</span>
+              <span class="tag tag-speech">Речь</span>
+              <span class="clip-loc">Спальня Дианы (утро)</span>
+            </div>
+            <div class="clip-avas"><img class="mini-ava" src="img/mama-ava.jpg" alt="Мама" title="Мама"><img class="mini-ava" src="img/nyanya-anya-ava.jpg" alt="Няня Аня" title="Няня Аня"><img class="mini-ava" src="img/diana-ava.jpg" alt="Диана" title="Диана"></div>
+          </div>
+          <div class="replika"><span class="speaker">Мама:</span> «Аня, бант повязан чуть ниже. И спинка у принцессы должна быть ровной, как струна.»</div>
+          <p class="clip-vis">Открывается дверь, входит Мама-Королева с безупречной осанкой. Строгим, но любящим взглядом осматривает Диану и указывает на бант.</p>
+        </div>
+        
+        <div class="clip-card">
+          <div class="clip-top">
+            <div class="clip-left">
+              <span class="clip-id">Клип 1.6</span>
+              <span class="tag tag-speech">Речь</span>
+              <span class="clip-loc">Спальня Дианы (утро)</span>
+            </div>
+            <div class="clip-avas"><img class="mini-ava" src="img/mama-ava.jpg" alt="Мама" title="Мама"><img class="mini-ava" src="img/diana-ava.jpg" alt="Диана" title="Диана"></div>
+          </div>
+          <div class="replika"><span class="speaker">Мама:</span> «Диана, мы же договаривались — королевская осанка.»</div>
+          <p class="clip-vis">Мама подходит ближе, держит королевское достоинство, смотрит на дочку с заботливой строгостью.</p>
+        </div>
+        
+        <div class="clip-card">
+          <div class="clip-top">
+            <div class="clip-left">
+              <span class="clip-id">Клип 1.7</span>
+              <span class="tag tag-speech">Речь</span>
+              <span class="clip-loc">Спальня Дианы (утро)</span>
+            </div>
+            <div class="clip-avas"><img class="mini-ava" src="img/diana-ava.jpg" alt="Диана" title="Диана"><img class="mini-ava" src="img/mama-ava.jpg" alt="Мама" title="Мама"></div>
+          </div>
+          <div class="replika"><span class="speaker">Диана:</span> «Мама, я люблю тебя.»</div>
+          <p class="clip-vis">Диана аккуратно и грациозно вытягивает спинку, её большие глаза смотрят на маму снизу вверх с чистым обожанием.</p>
+        </div>
+        
+        <div class="clip-card">
+          <div class="clip-top">
+            <div class="clip-left">
+              <span class="clip-id">Клип 1.8</span>
+              <span class="tag tag-speech">Речь</span>
+              <span class="clip-loc">Спальня Дианы (утро)</span>
+            </div>
+            <div class="clip-avas"><img class="mini-ava" src="img/mama-ava.jpg" alt="Мама" title="Мама"><img class="mini-ava" src="img/diana-ava.jpg" alt="Диана" title="Диана"></div>
+          </div>
+          <div class="replika"><span class="speaker">Мама:</span> «И я тебя, моё хрупкое солнышко. Но сегодня важный день. Приезжает Санта.»</div>
+          <p class="clip-vis">Строгость в лице Мамы мгновенно тает, она мягко улыбается и нежно гладит Диану по тонким волосам.</p>
+        </div>
+        
+        <div class="clip-card">
+          <div class="clip-top">
+            <div class="clip-left">
+              <span class="clip-id">Клип 1.9</span>
+              <span class="tag tag-speech">Речь</span>
+              <span class="clip-loc">Спальня Дианы (утро)</span>
+            </div>
+            <div class="clip-avas"><img class="mini-ava" src="img/mama-ava.jpg" alt="Мама" title="Мама"><img class="mini-ava" src="img/diana-ava.jpg" alt="Диана" title="Диана"></div>
+          </div>
+          <div class="replika"><span class="speaker">Мама:</span> «А он любит только послушных принцесс с ровными спинками. Поняла?»</div>
+          <p class="clip-vis">Мама мягко приподнимает подбородок Дианы, тепло и чуть шутливо-строго смотрит ей в глаза.</p>
+        </div>
+        
+        <div class="clip-card">
+          <div class="clip-top">
+            <div class="clip-left">
+              <span class="clip-id">Клип 1.10</span>
+              <span class="tag tag-speech">Речь</span>
+              <span class="clip-loc">Спальня Дианы (утро)</span>
+            </div>
+            <div class="clip-avas"><img class="mini-ava" src="img/diana-ava.jpg" alt="Диана" title="Диана"><img class="mini-ava" src="img/mama-ava.jpg" alt="Мама" title="Мама"></div>
+          </div>
+          <div class="replika"><span class="speaker">Диана:</span> «Санта приедет? Ко мне?»</div>
+          <p class="clip-vis">Диана широко открывает огромные сияющие глаза от восторга, в них отражаются огоньки камина.</p>
+        </div>
+        
+        <div class="clip-card">
+          <div class="clip-top">
+            <div class="clip-left">
+              <span class="clip-id">Клип 1.11</span>
+              <span class="tag tag-speech">Речь</span>
+              <span class="clip-loc">Спальня Дианы (утро)</span>
+            </div>
+            <div class="clip-avas"><img class="mini-ava" src="img/mama-ava.jpg" alt="Мама" title="Мама"><img class="mini-ava" src="img/diana-ava.jpg" alt="Диана" title="Диана"></div>
+          </div>
+          <div class="replika"><span class="speaker">Мама:</span> «Если будешь хорошо кушать и слушаться няню. А теперь — в тронный зал, помогаем брату.»</div>
+          <p class="clip-vis">Мама улыбается, берёт хрупкую Диану за ручку, и они вместе направляются к выходу из спальни.</p>
+        </div>
+        
+      </div>
+    </section>
+    
+    <section class="scene-block" id="scene-2">
+      <div class="scene-head">
+        <h2>Сцена 2. Тронный зал. Ёлка</h2>
+        <span class="scene-meta">9 клипов · 8 с речью</span>
+      </div>
+      <div class="clips-grid">
+        
+        <div class="clip-card">
+          <div class="clip-top">
+            <div class="clip-left">
+              <span class="clip-id">Клип 2.1</span>
+              <span class="tag tag-magic">Без слов / магия</span>
+              <span class="clip-loc">Тронный зал (день)</span>
+            </div>
+            <div class="clip-avas"><img class="mini-ava" src="img/tigran-ava.jpg" alt="Тигран" title="Тигран"><img class="mini-ava" src="img/diana-ava.jpg" alt="Диана" title="Диана"></div>
+          </div>
+          
+          <p class="clip-vis">Огромный светлый Тронный зал, высокая величественная новогодняя ёлка в золотых огнях. Принц Тигран (23 года) вешает шарики на нижние ветки. Крошечная хрупкая Диана стоит рядом и восхищённо смотрит вверх на ёлку.</p>
+        </div>
+        
+        <div class="clip-card">
+          <div class="clip-top">
+            <div class="clip-left">
+              <span class="clip-id">Клип 2.2</span>
+              <span class="tag tag-speech">Речь</span>
+              <span class="clip-loc">Тронный зал (день)</span>
+            </div>
+            <div class="clip-avas"><img class="mini-ava" src="img/tigran-ava.jpg" alt="Тигран" title="Тигран"><img class="mini-ava" src="img/diana-ava.jpg" alt="Диана" title="Диана"></div>
+          </div>
+          <div class="replika"><span class="speaker">Тигран:</span> «Держи, Дианка. Это самая красивая.»</div>
+          <p class="clip-vis">Тигран приседает рядом с сестрёнкой и осторожно, бережно вкладывает ей в ладонь лёгкую, невесомую искрящуюся игрушку-снежинку.</p>
+        </div>
+        
+        <div class="clip-card">
+          <div class="clip-top">
+            <div class="clip-left">
+              <span class="clip-id">Клип 2.3</span>
+              <span class="tag tag-speech">Речь</span>
+              <span class="clip-loc">Тронный зал (день)</span>
+            </div>
+            <div class="clip-avas"><img class="mini-ava" src="img/diana-ava.jpg" alt="Диана" title="Диана"><img class="mini-ava" src="img/tigran-ava.jpg" alt="Тигран" title="Тигран"></div>
+          </div>
+          <div class="replika"><span class="speaker">Диана:</span> «Я сама повешу.»</div>
+          <p class="clip-vis">Диана бережно прижимает игрушку-снежинку к груди, серьёзно и нежно улыбается брату.</p>
+        </div>
+        
+        <div class="clip-card">
+          <div class="clip-top">
+            <div class="clip-left">
+              <span class="clip-id">Клип 2.4</span>
+              <span class="tag tag-speech">Речь</span>
+              <span class="clip-loc">Тронный зал (день)</span>
+            </div>
+            <div class="clip-avas"><img class="mini-ava" src="img/diana-ava.jpg" alt="Диана" title="Диана"><img class="mini-ava" src="img/mama-ava.jpg" alt="Мама" title="Мама"><img class="mini-ava" src="img/tigran-ava.jpg" alt="Тигран" title="Тигран"></div>
+          </div>
+          <div class="replika"><span class="speaker">Мама:</span> «Осторожно, маленькая. Не тянись слишком высоко, ты можешь устать или потерять равновесие.»</div>
+          <p class="clip-vis">Диана деликатно тянется к ветке на цыпочках. Стоящая рядом Мама инстинктивно и заботливо протягивает руки, чтобы подстраховать хрупкую дочку.</p>
+        </div>
+        
+        <div class="clip-card">
+          <div class="clip-top">
+            <div class="clip-left">
+              <span class="clip-id">Клип 2.5</span>
+              <span class="tag tag-speech">Речь</span>
+              <span class="clip-loc">Тронный зал (день)</span>
+            </div>
+            <div class="clip-avas"><img class="mini-ava" src="img/mama-ava.jpg" alt="Мама" title="Мама"><img class="mini-ava" src="img/tigran-ava.jpg" alt="Тигран" title="Тигран"><img class="mini-ava" src="img/diana-ava.jpg" alt="Диана" title="Диана"></div>
+          </div>
+          <div class="replika"><span class="speaker">Мама / Тигран:</span> «Мама: Тигран, повесь за сестру. / Тигран: Готово, мам! Выглядит отлично.»</div>
+          <p class="clip-vis">Мама мягко кивает сыну; Тигран бережно берёт снежинку из ладошек Дианы и вешает её на ветку, ободряюще улыбаясь.</p>
+        </div>
+        
+        <div class="clip-card">
+          <div class="clip-top">
+            <div class="clip-left">
+              <span class="clip-id">Клип 2.6</span>
+              <span class="tag tag-speech">Речь</span>
+              <span class="clip-loc">Тронный зал (день)</span>
+            </div>
+            <div class="clip-avas"><img class="mini-ava" src="img/diana-ava.jpg" alt="Диана" title="Диана"></div>
+          </div>
+          <div class="replika"><span class="speaker">Диана:</span> «Я хотела... Сама... Санта подумает, я совсем маленькая.»</div>
+          <p class="clip-vis">Диана грустно опускает длинные ресницы, её тонкие плечики чуть опускаются, она смотрит на кончики своих туфелек.</p>
+        </div>
+        
+        <div class="clip-card">
+          <div class="clip-top">
+            <div class="clip-left">
+              <span class="clip-id">Клип 2.7</span>
+              <span class="tag tag-speech">Речь</span>
+              <span class="clip-loc">Тронный зал (день)</span>
+            </div>
+            <div class="clip-avas"><img class="mini-ava" src="img/papa-ava.jpg" alt="Папа" title="Папа"><img class="mini-ava" src="img/diana-ava.jpg" alt="Диана" title="Диана"></div>
+          </div>
+          <div class="replika"><span class="speaker">Папа:</span> «Знаешь, принцесса Диана, Санта смотрит не на рост. Он смотрит в сердце.»</div>
+          <p class="clip-vis">Подходит Папа-Король, мягко опускается на одно колено, чтобы быть с Дианой на уровне глаз, и бережно держит её за ручки.</p>
+        </div>
+        
+        <div class="clip-card">
+          <div class="clip-top">
+            <div class="clip-left">
+              <span class="clip-id">Клип 2.8</span>
+              <span class="tag tag-speech">Речь</span>
+              <span class="clip-loc">Тронный зал (день)</span>
+            </div>
+            <div class="clip-avas"><img class="mini-ava" src="img/papa-ava.jpg" alt="Папа" title="Папа"><img class="mini-ava" src="img/diana-ava.jpg" alt="Диана" title="Диана"></div>
+          </div>
+          <div class="replika"><span class="speaker">Папа / Диана:</span> «Папа: А у тебя сердце какое? / Диана: Большое?»</div>
+          <p class="clip-vis">Папа с тёплой улыбкой спрашивает дочку; Диана поднимает задумчивые огромные глаза и тихо отвечает.</p>
+        </div>
+        
+        <div class="clip-card">
+          <div class="clip-top">
+            <div class="clip-left">
+              <span class="clip-id">Клип 2.9</span>
+              <span class="tag tag-speech">Речь</span>
+              <span class="clip-loc">Тронный зал (день)</span>
+            </div>
+            <div class="clip-avas"><img class="mini-ava" src="img/papa-ava.jpg" alt="Папа" title="Папа"><img class="mini-ava" src="img/diana-ava.jpg" alt="Диана" title="Диана"></div>
+          </div>
+          <div class="replika"><span class="speaker">Папа:</span> «Огромное. Как этот замок.»</div>
+          <p class="clip-vis">Папа широко и нежно улыбается, легонько касается кончика её носа, и Диана снова светло улыбается.</p>
+        </div>
+        
+      </div>
+    </section>
+    
+    <section class="scene-block" id="scene-3">
+      <div class="scene-head">
+        <h2>Сцена 3. Кухня Бабушки. День</h2>
+        <span class="scene-meta">8 клипов · 7 с речью</span>
+      </div>
+      <div class="clips-grid">
+        
+        <div class="clip-card">
+          <div class="clip-top">
+            <div class="clip-left">
+              <span class="clip-id">Клип 3.1</span>
+              <span class="tag tag-magic">Без слов / магия</span>
+              <span class="clip-loc">Кухня Бабушки (день)</span>
+            </div>
+            <div class="clip-avas"><img class="mini-ava" src="img/babushka-ava.jpg" alt="Бабушка" title="Бабушка"><img class="mini-ava" src="img/diana-ava.jpg" alt="Диана" title="Диана"><img class="mini-ava" src="img/nyanya-anya-ava.jpg" alt="Няня Аня" title="Няня Аня"></div>
+          </div>
+          
+          <p class="clip-vis">Уютная сказочная кухня, золотой солнечный свет, на столе формы и печенье-звёздочки. Бабушка с доброй улыбкой лепит печенье. Диана сидит на высоком стульчике, болтает изящными ножками, на носике чуть-чуть сахарной пудры.</p>
+        </div>
+        
+        <div class="clip-card">
+          <div class="clip-top">
+            <div class="clip-left">
+              <span class="clip-id">Клип 3.2</span>
+              <span class="tag tag-speech">Речь</span>
+              <span class="clip-loc">Кухня Бабушки (день)</span>
+            </div>
+            <div class="clip-avas"><img class="mini-ava" src="img/nyanya-anya-ava.jpg" alt="Няня Аня" title="Няня Аня"><img class="mini-ava" src="img/diana-ava.jpg" alt="Диана" title="Диана"></div>
+          </div>
+          <div class="replika"><span class="speaker">Няня Аня:</span> «Вот так, чистая девочка. А то Санта испугается, подумает, что к нам снеговик в гости пришёл.»</div>
+          <p class="clip-vis">Няня Аня мягкой влажной салфеткой аккуратно и нежно вытирает Диане носик, ласково шутит.</p>
+        </div>
+        
+        <div class="clip-card">
+          <div class="clip-top">
+            <div class="clip-left">
+              <span class="clip-id">Клип 3.3</span>
+              <span class="tag tag-speech">Речь</span>
+              <span class="clip-loc">Кухня Бабушки (день)</span>
+            </div>
+            <div class="clip-avas"><img class="mini-ava" src="img/babushka-ava.jpg" alt="Бабушка" title="Бабушка"><img class="mini-ava" src="img/diana-ava.jpg" alt="Диана" title="Диана"></div>
+          </div>
+          <div class="replika"><span class="speaker">Бабушка:</span> «А вот и настоящее волшебство. Дианочка, это печенье не простое.»</div>
+          <p class="clip-vis">Бабушка улыбается с добрыми морщинками у глаз и посыпает печенье-звёздочки сахарной пудрой, которая сияет в лучах света как золотая пыльца.</p>
+        </div>
+        
+        <div class="clip-card">
+          <div class="clip-top">
+            <div class="clip-left">
+              <span class="clip-id">Клип 3.4</span>
+              <span class="tag tag-speech">Речь</span>
+              <span class="clip-loc">Кухня Бабушки (день)</span>
+            </div>
+            <div class="clip-avas"><img class="mini-ava" src="img/babushka-ava.jpg" alt="Бабушка" title="Бабушка"><img class="mini-ava" src="img/diana-ava.jpg" alt="Диана" title="Диана"></div>
+          </div>
+          <div class="replika"><span class="speaker">Бабушка:</span> «В него я положила капельку зимнего солнца и добрую сказку.»</div>
+          <p class="clip-vis">Бабушка поднимает одно золотистое печенье-звёздочку, от него исходит лёгкое тёплое сияние.</p>
+        </div>
+        
+        <div class="clip-card">
+          <div class="clip-top">
+            <div class="clip-left">
+              <span class="clip-id">Клип 3.5</span>
+              <span class="tag tag-speech">Речь</span>
+              <span class="clip-loc">Кухня Бабушки (день)</span>
+            </div>
+            <div class="clip-avas"><img class="mini-ava" src="img/diana-ava.jpg" alt="Диана" title="Диана"><img class="mini-ava" src="img/babushka-ava.jpg" alt="Бабушка" title="Бабушка"></div>
+          </div>
+          <div class="replika"><span class="speaker">Диана:</span> «Хочу звёздочку!»</div>
+          <p class="clip-vis">Диана радостно тянется маленькими изящными ручками к печенью, глаза сияют.</p>
+        </div>
+        
+        <div class="clip-card">
+          <div class="clip-top">
+            <div class="clip-left">
+              <span class="clip-id">Клип 3.6</span>
+              <span class="tag tag-speech">Речь</span>
+              <span class="clip-loc">Кухня Бабушки (день)</span>
+            </div>
+            <div class="clip-avas"><img class="mini-ava" src="img/babushka-ava.jpg" alt="Бабушка" title="Бабушка"><img class="mini-ava" src="img/diana-ava.jpg" alt="Диана" title="Диана"></div>
+          </div>
+          <div class="replika"><span class="speaker">Бабушка:</span> «Это для Санты. Но только если ты пообещаешь, что сегодня ляжешь спать вовремя...»</div>
+          <p class="clip-vis">Бабушка бережно кладёт печенье-звёздочку в ладонь Дианы и мягко, с хитринкой смотрит на внучку.</p>
+        </div>
+        
+        <div class="clip-card">
+          <div class="clip-top">
+            <div class="clip-left">
+              <span class="clip-id">Клип 3.7</span>
+              <span class="tag tag-speech">Речь</span>
+              <span class="clip-loc">Кухня Бабушки (день)</span>
+            </div>
+            <div class="clip-avas"><img class="mini-ava" src="img/babushka-ava.jpg" alt="Бабушка" title="Бабушка"><img class="mini-ava" src="img/diana-ava.jpg" alt="Диана" title="Диана"></div>
+          </div>
+          <div class="replika"><span class="speaker">Бабушка:</span> «...и не будешь плакать, если мама скажет «нет».»</div>
+          <p class="clip-vis">Бабушка ласково касается щёчки Дианы, ожидая её обещания.</p>
+        </div>
+        
+        <div class="clip-card">
+          <div class="clip-top">
+            <div class="clip-left">
+              <span class="clip-id">Клип 3.8</span>
+              <span class="tag tag-speech">Речь</span>
+              <span class="clip-loc">Кухня Бабушки (день)</span>
+            </div>
+            <div class="clip-avas"><img class="mini-ava" src="img/diana-ava.jpg" alt="Диана" title="Диана"><img class="mini-ava" src="img/babushka-ava.jpg" alt="Бабушка" title="Бабушка"></div>
+          </div>
+          <div class="replika"><span class="speaker">Диана:</span> «Обещаю! Бабушка, ты лучшая!»</div>
+          <p class="clip-vis">Диана торжественно кивает и нежно целует бабушку в щёку, оставляя крошечный белый след из сахарной пудры. Бабушка счастливо смеётся.</p>
+        </div>
+        
+      </div>
+    </section>
+    
+    <section class="scene-block" id="scene-4">
+      <div class="scene-head">
+        <h2>Сцена 4. Спальня Дианы. Вечер</h2>
+        <span class="scene-meta">6 клипов · 5 с речью</span>
+      </div>
+      <div class="clips-grid">
+        
+        <div class="clip-card">
+          <div class="clip-top">
+            <div class="clip-left">
+              <span class="clip-id">Клип 4.1</span>
+              <span class="tag tag-speech">Речь</span>
+              <span class="clip-loc">Спальня Дианы (вечер)</span>
+            </div>
+            <div class="clip-avas"><img class="mini-ava" src="img/diana-ava.jpg" alt="Диана" title="Диана"><img class="mini-ava" src="img/nyanya-anya-ava.jpg" alt="Няня Аня" title="Няня Аня"><img class="mini-ava" src="img/mama-ava.jpg" alt="Мама" title="Мама"></div>
+          </div>
+          <div class="replika"><span class="speaker">Мама:</span> «Глазки закрываем. Завтра рано вставать.»</div>
+          <p class="clip-vis">Вечерний уют в спальне, приглушённый тёплый свет. Диана в нежной кружевной пижаме в кроватке, Няня Аня укрывает её лёгким тёплым одеялом. В дверях стоит Мама.</p>
+        </div>
+        
+        <div class="clip-card">
+          <div class="clip-top">
+            <div class="clip-left">
+              <span class="clip-id">Клип 4.2</span>
+              <span class="tag tag-speech">Речь</span>
+              <span class="clip-loc">Спальня Дианы (вечер)</span>
+            </div>
+            <div class="clip-avas"><img class="mini-ava" src="img/diana-ava.jpg" alt="Диана" title="Диана"><img class="mini-ava" src="img/mama-ava.jpg" alt="Мама" title="Мама"></div>
+          </div>
+          <div class="replika"><span class="speaker">Диана:</span> «Мамочка... А Санта знает, что я хочу?»</div>
+          <p class="clip-vis">Диана тихо выглядывает из-под одеяла, большие глаза с надеждой смотрят на маму.</p>
+        </div>
+        
+        <div class="clip-card">
+          <div class="clip-top">
+            <div class="clip-left">
+              <span class="clip-id">Клип 4.3</span>
+              <span class="tag tag-speech">Речь</span>
+              <span class="clip-loc">Спальня Дианы (вечер)</span>
+            </div>
+            <div class="clip-avas"><img class="mini-ava" src="img/mama-ava.jpg" alt="Мама" title="Мама"><img class="mini-ava" src="img/diana-ava.jpg" alt="Диана" title="Диана"></div>
+          </div>
+          <div class="replika"><span class="speaker">Мама:</span> «Санта знает всё, Диана. Но самое главное желание он исполнит...»</div>
+          <p class="clip-vis">Мама подходит, садится на край кровати, гладит Диану по спинке — сдержанно, но очень нежно.</p>
+        </div>
+        
+        <div class="clip-card">
+          <div class="clip-top">
+            <div class="clip-left">
+              <span class="clip-id">Клип 4.4</span>
+              <span class="tag tag-speech">Речь</span>
+              <span class="clip-loc">Спальня Дианы (вечер)</span>
+            </div>
+            <div class="clip-avas"><img class="mini-ava" src="img/mama-ava.jpg" alt="Мама" title="Мама"><img class="mini-ava" src="img/diana-ava.jpg" alt="Диана" title="Диана"></div>
+          </div>
+          <div class="replika"><span class="speaker">Мама:</span> «...если ты будешь здорова и счастлива. Спи, моя радость.»</div>
+          <p class="clip-vis">Мама с бесконечной любовью смотрит на дочку и поправляет ей прядь волос.</p>
+        </div>
+        
+        <div class="clip-card">
+          <div class="clip-top">
+            <div class="clip-left">
+              <span class="clip-id">Клип 4.5</span>
+              <span class="tag tag-speech">Речь</span>
+              <span class="clip-loc">Спальня Дианы (вечер)</span>
+            </div>
+            <div class="clip-avas"><img class="mini-ava" src="img/diana-ava.jpg" alt="Диана" title="Диана"><img class="mini-ava" src="img/mama-ava.jpg" alt="Мама" title="Мама"></div>
+          </div>
+          <div class="replika"><span class="speaker">Диана:</span> «Люблю тебя, строгая мама...»</div>
+          <p class="clip-vis">Диана закрывает глаза, уютно прижимаясь к подушке, и сонно шепчет с тёплой улыбкой.</p>
+        </div>
+        
+        <div class="clip-card">
+          <div class="clip-top">
+            <div class="clip-left">
+              <span class="clip-id">Клип 4.6</span>
+              <span class="tag tag-magic">Без слов / магия</span>
+              <span class="clip-loc">Спальня Дианы (вечер)</span>
+            </div>
+            <div class="clip-avas"><img class="mini-ava" src="img/mama-ava.jpg" alt="Мама" title="Мама"><img class="mini-ava" src="img/diana-ava.jpg" alt="Диана" title="Диана"></div>
+          </div>
+          
+          <p class="clip-vis">Мама мягко улыбается, тихо выходит и прикрывает дверь. Диана мирно засыпает. На прикроватном столике в тёплом свете ночника лежит печенье-звёздочка и стакан молока.</p>
+        </div>
+        
+      </div>
+    </section>
+    
+    <section class="scene-block" id="scene-5">
+      <div class="scene-head">
+        <h2>Сцена 5. Ночное волшебство</h2>
+        <span class="scene-meta">16 клипов · 12 с речью</span>
+      </div>
+      <div class="clips-grid">
+        
+        <div class="clip-card">
+          <div class="clip-top">
+            <div class="clip-left">
+              <span class="clip-id">Клип 5.1</span>
+              <span class="tag tag-magic">Без слов / магия</span>
+              <span class="clip-loc">Спальня Дианы (полночь)</span>
+            </div>
+            <div class="clip-avas"><img class="mini-ava" src="img/diana-ava.jpg" alt="Диана" title="Диана"></div>
+          </div>
+          
+          <p class="clip-vis">Полночь. В комнате становится необычно светло. Снег за высоким окном начинает мягко золотисто светиться. Раздаётся тихий сказочный звон бубенцов.</p>
+        </div>
+        
+        <div class="clip-card">
+          <div class="clip-top">
+            <div class="clip-left">
+              <span class="clip-id">Клип 5.2</span>
+              <span class="tag tag-magic">Без слов / магия</span>
+              <span class="clip-loc">Спальня Дианы (полночь)</span>
+            </div>
+            <div class="clip-avas"><img class="mini-ava" src="img/santa-ava.jpg" alt="Санта Клаус" title="Санта Клаус"></div>
+          </div>
+          
+          <p class="clip-vis">В камине вспыхивает тёплый, уютный искрящийся золотой огонь, и в вихре золотых искр появляется добродушный Санта Клаус с волшебным мешком.</p>
+        </div>
+        
+        <div class="clip-card">
+          <div class="clip-top">
+            <div class="clip-left">
+              <span class="clip-id">Клип 5.3</span>
+              <span class="tag tag-speech">Речь</span>
+              <span class="clip-loc">Спальня Дианы (полночь)</span>
+            </div>
+            <div class="clip-avas"><img class="mini-ava" src="img/santa-ava.jpg" alt="Санта Клаус" title="Санта Клаус"><img class="mini-ava" src="img/diana-ava.jpg" alt="Диана" title="Диана"></div>
+          </div>
+          <div class="replika"><span class="speaker">Диана:</span> «Санта...»</div>
+          <p class="clip-vis">Санта подходит к нарядной ёлке в комнате и вешает последние игрушки. Диана просыпается от мягкого золотого света, не боится, садится в кроватке и шепчет.</p>
+        </div>
+        
+        <div class="clip-card">
+          <div class="clip-top">
+            <div class="clip-left">
+              <span class="clip-id">Клип 5.4</span>
+              <span class="tag tag-speech">Речь</span>
+              <span class="clip-loc">Спальня Дианы (полночь)</span>
+            </div>
+            <div class="clip-avas"><img class="mini-ava" src="img/santa-ava.jpg" alt="Санта Клаус" title="Санта Клаус"><img class="mini-ava" src="img/diana-ava.jpg" alt="Диана" title="Диана"></div>
+          </div>
+          <div class="replika"><span class="speaker">Санта Клаус:</span> «Тсс! Маленькая принцесса. Тебе пора спать.»</div>
+          <p class="clip-vis">Санта добродушно оборачивается, глаза сияют теплом, он мягко прикладывает палец к губам.</p>
+        </div>
+        
+        <div class="clip-card">
+          <div class="clip-top">
+            <div class="clip-left">
+              <span class="clip-id">Клип 5.5</span>
+              <span class="tag tag-speech">Речь</span>
+              <span class="clip-loc">Спальня Дианы (полночь)</span>
+            </div>
+            <div class="clip-avas"><img class="mini-ava" src="img/diana-ava.jpg" alt="Диана" title="Диана"><img class="mini-ava" src="img/santa-ava.jpg" alt="Санта Клаус" title="Санта Клаус"></div>
+          </div>
+          <div class="replika"><span class="speaker">Диана:</span> «Я не сплю! Я для тебя... Бабушка пекла. Там солнце.»</div>
+          <p class="clip-vis">Диана аккуратно слезает с кровати в кружевной пижаме, подходит к столику и обеими маленькими ладошками протягивает Санте печенье-звёздочку.</p>
+        </div>
+        
+        <div class="clip-card">
+          <div class="clip-top">
+            <div class="clip-left">
+              <span class="clip-id">Клип 5.6</span>
+              <span class="tag tag-speech">Речь</span>
+              <span class="clip-loc">Спальня Дианы (полночь)</span>
+            </div>
+            <div class="clip-avas"><img class="mini-ava" src="img/santa-ava.jpg" alt="Санта Клаус" title="Санта Клаус"><img class="mini-ava" src="img/diana-ava.jpg" alt="Диана" title="Диана"></div>
+          </div>
+          <div class="replika"><span class="speaker">Санта Клаус:</span> «О! Вкуснее я не ел даже на Северном полюсе! Спасибо, Диана.»</div>
+          <p class="clip-vis">Санта бережно берёт печенье, откусывает кусочек, его белая борода мягко и волшебно светится золотыми искорками.</p>
+        </div>
+        
+        <div class="clip-card">
+          <div class="clip-top">
+            <div class="clip-left">
+              <span class="clip-id">Клип 5.7</span>
+              <span class="tag tag-speech">Речь</span>
+              <span class="clip-loc">Спальня Дианы (полночь)</span>
+            </div>
+            <div class="clip-avas"><img class="mini-ava" src="img/diana-ava.jpg" alt="Диана" title="Диана"><img class="mini-ava" src="img/santa-ava.jpg" alt="Санта Клаус" title="Санта Клаус"></div>
+          </div>
+          <div class="replika"><span class="speaker">Диана:</span> «Санта, а я... я могу повесить звезду на верхушку? Мама сказала, я маленькая.»</div>
+          <p class="clip-vis">Диана робко, но с огромной надеждой смотрит снизу вверх на Санту, сложив маленькие ручки.</p>
+        </div>
+        
+        <div class="clip-card">
+          <div class="clip-top">
+            <div class="clip-left">
+              <span class="clip-id">Клип 5.8</span>
+              <span class="tag tag-speech">Речь</span>
+              <span class="clip-loc">Спальня Дианы (полночь)</span>
+            </div>
+            <div class="clip-avas"><img class="mini-ava" src="img/santa-ava.jpg" alt="Санта Клаус" title="Санта Клаус"><img class="mini-ava" src="img/diana-ava.jpg" alt="Диана" title="Диана"></div>
+          </div>
+          <div class="replika"><span class="speaker">Санта Клаус:</span> «Маленькая? Да ты самая смелая принцесса в замке! Держи.»</div>
+          <p class="clip-vis">Санта смеётся добрым, тёплым смехом, достаёт из волшебного мешка настоящую светящуюся золотую звезду и передаёт её Диане.</p>
+        </div>
+        
+        <div class="clip-card">
+          <div class="clip-top">
+            <div class="clip-left">
+              <span class="clip-id">Клип 5.9</span>
+              <span class="tag tag-speech">Речь</span>
+              <span class="clip-loc">Спальня Дианы (полночь)</span>
+            </div>
+            <div class="clip-avas"><img class="mini-ava" src="img/diana-ava.jpg" alt="Диана" title="Диана"><img class="mini-ava" src="img/mama-ava.jpg" alt="Мама" title="Мама"></div>
+          </div>
+          <div class="replika"><span class="speaker">Мама:</span> «Диана, я же сказала...»</div>
+          <p class="clip-vis">Диана тянется на цыпочках со светящейся звездой к верхушке ёлки, но не достаёт. Тихо открывается дверь, входит Мама в красивом домашнем халате, замирает, голос строго дрожит.</p>
+        </div>
+        
+        <div class="clip-card">
+          <div class="clip-top">
+            <div class="clip-left">
+              <span class="clip-id">Клип 5.10</span>
+              <span class="tag tag-speech">Речь</span>
+              <span class="clip-loc">Спальня Дианы (полночь)</span>
+            </div>
+            <div class="clip-avas"><img class="mini-ava" src="img/mama-ava.jpg" alt="Мама" title="Мама"><img class="mini-ava" src="img/santa-ava.jpg" alt="Санта Клаус" title="Санта Клаус"></div>
+          </div>
+          <div class="replika"><span class="speaker">Санта Клаус:</span> «Ваше Величество. Ваша дочь оставила мне самое вкусное угощение...»</div>
+          <p class="clip-vis">Мама поражённо видит Санту. Санта с глубоким уважением почтительно кланяется Королеве.</p>
+        </div>
+        
+        <div class="clip-card">
+          <div class="clip-top">
+            <div class="clip-left">
+              <span class="clip-id">Клип 5.11</span>
+              <span class="tag tag-speech">Речь</span>
+              <span class="clip-loc">Спальня Дианы (полночь)</span>
+            </div>
+            <div class="clip-avas"><img class="mini-ava" src="img/santa-ava.jpg" alt="Санта Клаус" title="Санта Клаус"><img class="mini-ava" src="img/mama-ava.jpg" alt="Мама" title="Мама"><img class="mini-ava" src="img/diana-ava.jpg" alt="Диана" title="Диана"></div>
+          </div>
+          <div class="replika"><span class="speaker">Санта Клаус:</span> «...и попросила лишь об одном — чтобы вы сегодня не хмурились, а улыбались.»</div>
+          <p class="clip-vis">Санта тепло указывает на Диану. Мама переводит взгляд на дочку: Диана стоит на цыпочках, держит светящуюся звезду и смотрит на маму виноватыми, но полными надежды глазами.</p>
+        </div>
+        
+        <div class="clip-card">
+          <div class="clip-top">
+            <div class="clip-left">
+              <span class="clip-id">Клип 5.12</span>
+              <span class="tag tag-magic">Без слов / магия</span>
+              <span class="clip-loc">Спальня Дианы (полночь)</span>
+            </div>
+            <div class="clip-avas"><img class="mini-ava" src="img/mama-ava.jpg" alt="Мама" title="Мама"><img class="mini-ava" src="img/diana-ava.jpg" alt="Диана" title="Диана"></div>
+          </div>
+          
+          <p class="clip-vis">Вся строгость Мамы тает, на глазах тёплая нежность. Она подходит, бережно поднимает хрупкую Диану на руки. Вместе, окружённые золотыми искрами, они ставят сияющую звезду на самую верхушку ёлки.</p>
+        </div>
+        
+        <div class="clip-card">
+          <div class="clip-top">
+            <div class="clip-left">
+              <span class="clip-id">Клип 5.13</span>
+              <span class="tag tag-speech">Речь</span>
+              <span class="clip-loc">Спальня Дианы (полночь)</span>
+            </div>
+            <div class="clip-avas"><img class="mini-ava" src="img/mama-ava.jpg" alt="Мама" title="Мама"><img class="mini-ava" src="img/diana-ava.jpg" alt="Диана" title="Диана"></div>
+          </div>
+          <div class="replika"><span class="speaker">Мама:</span> «Прости, моя маленькая принцесса. Ты у меня уже такая большая и смелая.»</div>
+          <p class="clip-vis">Мама крепко и бережно обнимает Диану на руках, целует её в макушку, свет звезды мягко освещает их лица.</p>
+        </div>
+        
+        <div class="clip-card">
+          <div class="clip-top">
+            <div class="clip-left">
+              <span class="clip-id">Клип 5.14</span>
+              <span class="tag tag-speech">Речь</span>
+              <span class="clip-loc">Спальня Дианы (полночь)</span>
+            </div>
+            <div class="clip-avas"><img class="mini-ava" src="img/diana-ava.jpg" alt="Диана" title="Диана"><img class="mini-ava" src="img/mama-ava.jpg" alt="Мама" title="Мама"></div>
+          </div>
+          <div class="replika"><span class="speaker">Диана:</span> «Мама, ты красивая, когда улыбаешься.»</div>
+          <p class="clip-vis">Диана нежно обнимает маму за шею и светится счастьем; Мама широко и искренне улыбается.</p>
+        </div>
+        
+        <div class="clip-card">
+          <div class="clip-top">
+            <div class="clip-left">
+              <span class="clip-id">Клип 5.15</span>
+              <span class="tag tag-speech">Речь</span>
+              <span class="clip-loc">Спальня Дианы (полночь)</span>
+            </div>
+            <div class="clip-avas"><img class="mini-ava" src="img/santa-ava.jpg" alt="Санта Клаус" title="Санта Клаус"><img class="mini-ava" src="img/tigran-ava.jpg" alt="Тигран" title="Тигран"><img class="mini-ava" src="img/mama-ava.jpg" alt="Мама" title="Мама"><img class="mini-ava" src="img/diana-ava.jpg" alt="Диана" title="Диана"></div>
+          </div>
+          <div class="replika"><span class="speaker">Санта Клаус:</span> «А теперь — спать! Завтра открывать подарки!»</div>
+          <p class="clip-vis">В приоткрытую дверь вслед за мамой заглядывает улыбающийся Тигран. Санта весело подмигивает ему и машет семье.</p>
+        </div>
+        
+        <div class="clip-card">
+          <div class="clip-top">
+            <div class="clip-left">
+              <span class="clip-id">Клип 5.16</span>
+              <span class="tag tag-magic">Без слов / магия</span>
+              <span class="clip-loc">Спальня Дианы (полночь)</span>
+            </div>
+            <div class="clip-avas"><img class="mini-ava" src="img/santa-ava.jpg" alt="Санта Клаус" title="Санта Клаус"></div>
+          </div>
+          
+          <p class="clip-vis">Санта взмахивает рукой, рассыпается в вихрь тёплых золотистых искр и исчезает. Камера переходит к окну: на заснеженном подоконнике остаётся только лёгкий искрящийся след от волшебных саней.</p>
+        </div>
+        
+      </div>
+    </section>
+    
+    <section class="scene-block" id="scene-6">
+      <div class="scene-head">
+        <h2>Сцена 6. Утро. Тронный зал</h2>
+        <span class="scene-meta">7 клипов · 5 с речью</span>
+      </div>
+      <div class="clips-grid">
+        
+        <div class="clip-card">
+          <div class="clip-top">
+            <div class="clip-left">
+              <span class="clip-id">Клип 6.1</span>
+              <span class="tag tag-magic">Без слов / магия</span>
+              <span class="clip-loc">Тронный зал (утро)</span>
+            </div>
+            <div class="clip-avas"><img class="mini-ava" src="img/papa-ava.jpg" alt="Папа" title="Папа"><img class="mini-ava" src="img/tigran-ava.jpg" alt="Тигран" title="Тигран"><img class="mini-ava" src="img/babushka-ava.jpg" alt="Бабушка" title="Бабушка"><img class="mini-ava" src="img/nyanya-anya-ava.jpg" alt="Няня Аня" title="Няня Аня"><img class="mini-ava" src="img/mama-ava.jpg" alt="Мама" title="Мама"><img class="mini-ava" src="img/diana-ava.jpg" alt="Диана" title="Диана"></div>
+          </div>
+          
+          <p class="clip-vis">Светит яркое зимнее солнце. Тронный зал, вся семья в королевских нарядах в сборе. Мама и Диана за руку входят в зал. На верхушке огромной ёлки горит та самая волшебная звезда, переливаясь всеми цветами радуги. Под ёлкой горы подарков.</p>
+        </div>
+        
+        <div class="clip-card">
+          <div class="clip-top">
+            <div class="clip-left">
+              <span class="clip-id">Клип 6.2</span>
+              <span class="tag tag-speech">Речь</span>
+              <span class="clip-loc">Тронный зал (утро)</span>
+            </div>
+            <div class="clip-avas"><img class="mini-ava" src="img/tigran-ava.jpg" alt="Тигран" title="Тигран"><img class="mini-ava" src="img/diana-ava.jpg" alt="Диана" title="Диана"></div>
+          </div>
+          <div class="replika"><span class="speaker">Тигран:</span> «Ух ты! Дианка, смотри, тебе Санта оставил ту самую музыкальную шкатулку!»</div>
+          <p class="clip-vis">Тигран наклоняется у ёлки и восхищённо показывает Диане красивую сказочную музыкальную шкатулку среди подарков.</p>
+        </div>
+        
+        <div class="clip-card">
+          <div class="clip-top">
+            <div class="clip-left">
+              <span class="clip-id">Клип 6.3</span>
+              <span class="tag tag-speech">Речь</span>
+              <span class="clip-loc">Тронный зал (утро)</span>
+            </div>
+            <div class="clip-avas"><img class="mini-ava" src="img/nyanya-anya-ava.jpg" alt="Няня Аня" title="Няня Аня"></div>
+          </div>
+          <div class="replika"><span class="speaker">Няня Аня:</span> «Какая прелесть... Наша девочка заслужила.»</div>
+          <p class="clip-vis">Няня Аня растроганно прикладывает мягкий кружевной платочек к уголку глаза, вытирая счастливую слезу.</p>
+        </div>
+        
+        <div class="clip-card">
+          <div class="clip-top">
+            <div class="clip-left">
+              <span class="clip-id">Клип 6.4</span>
+              <span class="tag tag-speech">Речь</span>
+              <span class="clip-loc">Тронный зал (утро)</span>
+            </div>
+            <div class="clip-avas"><img class="mini-ava" src="img/babushka-ava.jpg" alt="Бабушка" title="Бабушка"><img class="mini-ava" src="img/papa-ava.jpg" alt="Папа" title="Папа"></div>
+          </div>
+          <div class="replika"><span class="speaker">Бабушка:</span> «Волшебство-то какое... Настоящее.»</div>
+          <p class="clip-vis">Бабушка тепло улыбается, глядя на сияющую звезду на верхушке ёлки, рядом Папа-Король довольно обнимает её за плечи.</p>
+        </div>
+        
+        <div class="clip-card">
+          <div class="clip-top">
+            <div class="clip-left">
+              <span class="clip-id">Клип 6.5</span>
+              <span class="tag tag-speech">Речь</span>
+              <span class="clip-loc">Тронный зал (утро)</span>
+            </div>
+            <div class="clip-avas"><img class="mini-ava" src="img/mama-ava.jpg" alt="Мама" title="Мама"><img class="mini-ava" src="img/diana-ava.jpg" alt="Диана" title="Диана"></div>
+          </div>
+          <div class="replika"><span class="speaker">Мама:</span> «Ну что, принцесса? Будем открывать подарки?»</div>
+          <p class="clip-vis">Мама смотрит сначала на волшебную звезду, потом на Диану. Она больше не строгая, а просто очень счастливая, сияющая мама.</p>
+        </div>
+        
+        <div class="clip-card">
+          <div class="clip-top">
+            <div class="clip-left">
+              <span class="clip-id">Клип 6.6</span>
+              <span class="tag tag-speech">Речь</span>
+              <span class="clip-loc">Тронный зал (утро)</span>
+            </div>
+            <div class="clip-avas"><img class="mini-ava" src="img/diana-ava.jpg" alt="Диана" title="Диана"><img class="mini-ava" src="img/mama-ava.jpg" alt="Мама" title="Мама"><img class="mini-ava" src="img/tigran-ava.jpg" alt="Тигран" title="Тигран"></div>
+          </div>
+          <div class="replika"><span class="speaker">Диана:</span> «Да! С Новым годом!»</div>
+          <p class="clip-vis">Диана радостно подпрыгивает, держась за руки мамы и старшего брата Тиграна.</p>
+        </div>
+        
+        <div class="clip-card">
+          <div class="clip-top">
+            <div class="clip-left">
+              <span class="clip-id">Клип 6.7</span>
+              <span class="tag tag-magic">Без слов / магия</span>
+              <span class="clip-loc">Тронный зал (финал + титры)</span>
+            </div>
+            <div class="clip-avas"><img class="mini-ava" src="img/diana-ava.jpg" alt="Диана" title="Диана"><img class="mini-ava" src="img/mama-ava.jpg" alt="Мама" title="Мама"><img class="mini-ava" src="img/papa-ava.jpg" alt="Папа" title="Папа"><img class="mini-ava" src="img/tigran-ava.jpg" alt="Тигран" title="Тигран"><img class="mini-ava" src="img/babushka-ava.jpg" alt="Бабушка" title="Бабушка"><img class="mini-ava" src="img/nyanya-anya-ava.jpg" alt="Няня Аня" title="Няня Аня"></div>
+          </div>
+          
+          <p class="clip-vis">Камера плавно отдаляется. Вся счастливая семья смеётся и разворачивает подарки под ёлкой. За высокими окнами падает мягкий пушистый снег. Волшебная звёздочка на верхушке вспыхивает особенно ярко, и в золотом свечении появляются титры: «С Новым Годом! Пусть в каждом доме живёт волшебство и любовь.»</p>
+        </div>
+        
+      </div>
+    </section>
+    
+
+  <footer>Страница согласования героев и раскладки · «Звёздочка для Принцессы Дианы»</footer>
+</div>
+
+<div class="modal" id="modal" onclick="this.classList.remove('open')">
+  <img id="modal-img" src="" alt="">
+  <div class="modal-cap" id="modal-cap"></div>
+</div>
+
+<script>
+function openModal(src, cap) {
+  document.getElementById('modal-img').src = src;
+  document.getElementById('modal-cap').textContent = cap;
+  document.getElementById('modal').classList.add('open');
+}
+</script>
+</body>
+</html>
